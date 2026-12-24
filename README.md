@@ -47,6 +47,7 @@ All projects are free and open source. Each repository README has install and us
 |---|---|
 | [remmap-threat-feed](https://github.com/remmapai/remmap-threat-feed) | Zero-dependency npm and Python clients for the RemMap AI & MCP Security Threat Feed. |
 | [remmap-opencti-connector](https://github.com/remmapai/remmap-opencti-connector) | OpenCTI external-import connector for the RemMap AI & MCP Security Threat Feed (TAXII 2.1 / STIX 2.1). |
+| [remmap-xmcp-header-guard](https://github.com/remmapai/remmap-xmcp-header-guard) | Zero-dependency MCP HTTP & gateway header auditor: X-Mesh-Mcp-Tool spoofing guard, Origin/DNS-rebinding, CORS, Host, and session hygiene. |
 
 ## Threat intelligence feeds
 
