@@ -22,6 +22,7 @@ All projects are free and open source. Each repository README has install and us
 | [remmap-cli](https://github.com/remmapai/remmap-cli) | Zero-dependency Python and Node.js command-line clients and SDKs for RemMap Check: audit, fix, and verify AI-agent readiness. |
 | [remmap-readiness-action](https://github.com/remmapai/remmap-readiness-action) | GitHub Action for AI-agent readiness checks in CI, with an optional threat-feed gate. |
 | [remmap-readiness-monitor](https://github.com/remmapai/remmap-readiness-monitor) | CLI and scheduled GitHub Action that tracks a website's AI-agent readiness score and changes to its llms.txt and agent card over time. |
+| [remmap-llms-lint](https://github.com/remmapai/remmap-llms-lint) | Zero-dependency llms.txt and llms-full.txt linter for the CLI and CI, checking llmstxt.org structure, link health, token budgets, and freshness. |
 
 ### MCP and agent security
 
