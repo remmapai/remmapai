@@ -15,40 +15,43 @@ Check any public site for AI-agent readiness, use open-source security and monit
 
 All projects are open source under the MIT license. Each repository README has install and usage instructions.
 
-### AI agent readiness
+### Flagship CLI and GitHub Action
 
 | Repository | What it is | Install |
 |---|---|---|
-| [remmap-cli](https://github.com/remmapai/remmap-cli) | Zero-dependency Python and Node.js command-line clients and SDKs for RemMap Check: audit, fix, and verify AI-agent readiness. | `pip install remmap-check` / `npx @remmap/check` |
-| [remmap-readiness-action](https://github.com/remmapai/remmap-readiness-action) | GitHub Action for AI-agent readiness checks in CI, with an optional threat-feed gate. | See README |
-| [remmap-readiness-monitor](https://github.com/remmapai/remmap-readiness-monitor) | CLI and scheduled GitHub Action that tracks a website's AI-agent readiness score and changes to its llms.txt and agent card over time. | See README |
-| [remmap-llms-lint](https://github.com/remmapai/remmap-llms-lint) | Zero-dependency llms.txt and llms-full.txt linter for the CLI and CI, checking llmstxt.org structure, link health, token budgets, and freshness. | `pip install remmap-llms-lint` |
+| [remmap](https://github.com/remmapai/remmap) | Unified, modular, zero-dependency CLI and GitHub Action for AI, MCP, agent, infrastructure, network, supply-chain, and compliance security. **v0.14.0** ships **864 built-in rules across 9 modules** (`ai-security`, `finops`, `redteam`, `compliance`, `infra`, `network`, `supply-chain`, `secrets`, `runtime`) and **24 MCP tools**. Includes `llms-lint`, `schema-audit`, `crawl-log`, `telemetry-lint`, `triage`, `cra`, `crosswalk`, and `packs` (Semgrep, OPA, Nuclei, Promptfoo), AI-agent readiness checks for public sites (`remmap site`), the AI and MCP threat feed (`remmap threats`), and native SARIF, OCSF, ECS, CEF, and LEEF output. | `pip install remmap` / `uv tool install remmap` |
 
-### MCP and agent security
+```yaml
+- uses: remmapai/remmap@v0.14.0
+  with:
+    format: sarif
+    fail-on: high
+```
 
-| Repository | What it is | Install |
-|---|---|---|
-| [remmap-mcp-scan](https://github.com/remmapai/remmap-mcp-scan) | Offline static security scanner for MCP servers, tool manifests, and mcp.json configs, with SARIF output. | See README |
-| [remmap-guard](https://github.com/remmapai/remmap-guard) | 100% local, zero-dependency prompt-injection and tool-output guardrail, available as a Python library, CLI, and stdio MCP server. | See README |
-| [remmap-security-packs](https://github.com/remmapai/remmap-security-packs) | Security-harness packs for MCP servers and A2A agents, including Nuclei templates and promptfoo tests for the OWASP agentic risks. | See README |
-| [remmap-crosswalk](https://github.com/remmapai/remmap-crosswalk) | Living, machine-readable crosswalk and drift detector for AI and agent security frameworks, including MITRE ATLAS and the OWASP GenAI mappings. Found 6 of 31 cited MITRE ATLAS IDs stale in OWASP GenAI Crosswalk v4.0.0 ([drift report](https://remmap.com/reports/crosswalk-drift)). | `pip install remmap-crosswalk` |
+Earlier standalone scanners and check tools have been consolidated into flagship `remmap`. Their repositories are archived and point to [remmapai/remmap](https://github.com/remmapai/remmap).
 
-### MCP server health and conformance
+### Editor, package managers, and integrations
 
-| Repository | What it is | Install |
-|---|---|---|
-| [remmap-mcp-monitor](https://github.com/remmapai/remmap-mcp-monitor) | Synthetic monitoring and uptime checks for MCP servers, as a CLI and scheduled GitHub Action. | See README |
-| [remmap-mcp-conformance](https://github.com/remmapai/remmap-mcp-conformance) | Zero-dependency MCP server conformance, schema, and security-header test suite for the CLI and CI. | `pip install remmap-mcp-conformance` |
+| Repository | What it is |
+|---|---|
+| [remmap-vscode](https://github.com/remmapai/remmap-vscode) | VS Code and Open VSX extension that shows findings from the installed remmap CLI, with module selection, scanner commands, and SARIF, OCSF, ECS, CEF, and LEEF export. |
+| [homebrew-tap](https://github.com/remmapai/homebrew-tap) | Homebrew tap for macOS and Linux: `brew install remmapai/tap/remmap`. |
+| [scoop-bucket](https://github.com/remmapai/scoop-bucket) | Scoop bucket for Windows: `scoop bucket add remmap https://github.com/remmapai/scoop-bucket` then `scoop install remmap/remmap`. |
+| [remmap-mcp-oauth-proxy](https://github.com/remmapai/remmap-mcp-oauth-proxy) | Zero-dependency self-hosted OAuth 2.1, PKCE, and RFC 8707 reverse proxy for remote MCP servers, with configuration checks and a live compliance auditor. |
 
-### Threat intelligence
+### SIEM, detection, and policy packs
 
-| Repository | What it is | Install |
-|---|---|---|
-| [remmap-threat-feed](https://github.com/remmapai/remmap-threat-feed) | Zero-dependency npm and Python clients for the RemMap AI & MCP Security Threat Feed. | `pip install remmap-threats` / `npx @remmap/threat-feed` |
-| [remmap-opencti-connector](https://github.com/remmapai/remmap-opencti-connector) | OpenCTI external-import connector for the RemMap AI & MCP Security Threat Feed (TAXII 2.1 / STIX 2.1). | See README |
-| [remmap-xmcp-header-guard](https://github.com/remmapai/remmap-xmcp-header-guard) | Zero-dependency MCP HTTP & gateway header auditor: X-Mesh-Mcp-Tool spoofing guard, Origin/DNS-rebinding, CORS, Host, and session hygiene. | `pip install remmap-xmcp-header-guard` |
+These packs pair with flagship `remmap`. Generate local ingestion configs with `remmap siem <platform>` (splunk, elastic, sentinel, wazuh, qradar, or datadog), and write events with `remmap scan . --format <format>` (sarif, ocsf, ecs, cef, or leef) or the local-only `remmap watch`.
 
-Package managers: [Homebrew tap](https://github.com/remmapai/homebrew-tap) (macOS and Linux) and [Scoop bucket](https://github.com/remmapai/scoop-bucket) (Windows).
+| Repository | What it is |
+|---|---|
+| [remmap-splunk-addon](https://github.com/remmapai/remmap-splunk-addon) | Splunk technical add-on for RemMap SARIF findings, the threat feed, and Zeek AI security logs. |
+| [remmap-elastic-integration](https://github.com/remmapai/remmap-elastic-integration) | Elastic Fleet integration, Kibana detection rules, and dashboards. |
+| [remmap-wazuh-rules](https://github.com/remmapai/remmap-wazuh-rules) | Wazuh rules and decoders, plus a MISP galaxy pack. |
+| [remmap-sigma-rules](https://github.com/remmapai/remmap-sigma-rules) | Sigma 2.0 detection rules compiled for Splunk, Elastic, and Microsoft Sentinel. |
+| [remmap-zeek-ai-security](https://github.com/remmapai/remmap-zeek-ai-security) | Zeek package for MCP/A2A visibility, shadow-AI egress, DNS exfiltration, and network control-plane detection. |
+| [remmap-opencti-connector](https://github.com/remmapai/remmap-opencti-connector) | OpenCTI external-import connector for the RemMap AI and MCP Security Threat Feed (TAXII 2.1 / STIX 2.1). |
+| [remmap-kyverno-policies](https://github.com/remmapai/remmap-kyverno-policies) | Kyverno policy pack for Kubernetes workload, supply-chain, RBAC, and AI agent workload security. |
 
 ## Threat intelligence feeds
 
