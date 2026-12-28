@@ -8,7 +8,6 @@ Check any public site for AI-agent readiness, use open-source security and monit
 - Research: [remmap.com/research](https://remmap.com/research)
 - Crosswalk drift report: [remmap.com/reports/crosswalk-drift](https://remmap.com/reports/crosswalk-drift)
 - Agent readiness checker: [check.remmap.com](https://check.remmap.com)
-- Commerce MCP server: [commerce.remmap.com](https://commerce.remmap.com)
 - AI & MCP Security Threat Feed: [remmap.com/threats](https://remmap.com/threats)
 - X: [@remmapai](https://x.com/remmapai)
 
@@ -40,7 +39,6 @@ All projects are open source under the MIT license. Each repository README has i
 |---|---|---|
 | [remmap-mcp-monitor](https://github.com/remmapai/remmap-mcp-monitor) | Synthetic monitoring and uptime checks for MCP servers, as a CLI and scheduled GitHub Action. | See README |
 | [remmap-mcp-conformance](https://github.com/remmapai/remmap-mcp-conformance) | Zero-dependency MCP server conformance, schema, and security-header test suite for the CLI and CI. | `pip install remmap-mcp-conformance` |
-| [remmap-commerce-mcp](https://github.com/remmapai/remmap-commerce-mcp) | Read-only MCP server that helps AI shopping agents discover online stores, their markets, currencies, and public discovery endpoints. | See README |
 
 ### Threat intelligence
 
