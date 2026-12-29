@@ -19,10 +19,10 @@ All projects are open source under the MIT license. Each repository README has i
 
 | Repository | What it is | Install |
 |---|---|---|
-| [remmap](https://github.com/remmapai/remmap) | Unified, modular, zero-dependency CLI and GitHub Action for AI, MCP, agent, infrastructure, network, supply-chain, and compliance security. **v0.14.0** ships **864 built-in rules across 9 modules** (`ai-security`, `finops`, `redteam`, `compliance`, `infra`, `network`, `supply-chain`, `secrets`, `runtime`) and **24 MCP tools**. Includes `llms-lint`, `schema-audit`, `crawl-log`, `telemetry-lint`, `triage`, `cra`, `crosswalk`, and `packs` (Semgrep, OPA, Nuclei, Promptfoo), AI-agent readiness checks for public sites (`remmap site`), the AI and MCP threat feed (`remmap threats`), and native SARIF, OCSF, ECS, CEF, and LEEF output. | `pip install remmap` / `uv tool install remmap` |
+| [remmap](https://github.com/remmapai/remmap) | Unified, modular, zero-dependency CLI and GitHub Action for AI, MCP, agent, infrastructure, network, supply-chain, and compliance security. **v0.15.1** ships **880 built-in rules across 10 modules** (`ai-security`, `finops`, `redteam`, `compliance`, `infra`, `network`, `supply-chain`, `deps`, `secrets`, `runtime`) and **25 MCP tools**. Includes `llms-lint`, `schema-audit`, `crawl-log`, `telemetry-lint`, `triage`, `cra`, `crosswalk`, and `packs` (Semgrep, OPA, Nuclei, Promptfoo), AI-agent readiness checks for public sites (`remmap site`), the AI and MCP threat feed (`remmap threats`), and native SARIF, OCSF, ECS, CEF, and LEEF output. | `pip install remmap` / `uv tool install remmap` |
 
 ```yaml
-- uses: remmapai/remmap@v0.14.0
+- uses: remmapai/remmap@v1
   with:
     format: sarif
     fail-on: high
