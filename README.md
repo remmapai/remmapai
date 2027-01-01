@@ -19,7 +19,7 @@ All projects are open source under the MIT license. Each repository README has i
 
 | Repository | What it is | Install |
 |---|---|---|
-| [remmap](https://github.com/remmapai/remmap) | Unified, modular, zero-dependency CLI and GitHub Action for AI, MCP, agent, infrastructure, network, supply-chain, and compliance security. **v0.15.1** ships **880 built-in rules across 10 modules** (`ai-security`, `finops`, `redteam`, `compliance`, `infra`, `network`, `supply-chain`, `deps`, `secrets`, `runtime`) and **25 MCP tools**. Includes `llms-lint`, `schema-audit`, `crawl-log`, `telemetry-lint`, `triage`, `cra`, `crosswalk`, and `packs` (Semgrep, OPA, Nuclei, Promptfoo), AI-agent readiness checks for public sites (`remmap site`), the AI and MCP threat feed (`remmap threats`), and native SARIF, OCSF, ECS, CEF, and LEEF output. | `pip install remmap` / `uv tool install remmap` |
+| [remmap](https://github.com/remmapai/remmap) | Unified, modular, zero-dependency CLI and GitHub Action for AI, MCP, agent, infrastructure, network, supply-chain, and compliance security. **[v0.28.4](https://github.com/remmapai/remmap/releases/tag/v0.28.4)** ships **942 built-in AI security and optimization rules across 11 modules** (`ai-security`, `optimization`, `finops`, `redteam`, `compliance`, `infra`, `network`, `supply-chain`, `deps`, `secrets`, `runtime`) and **28 MCP tools**. Includes `llms-lint`, `schema-audit`, `crawl-log`, `telemetry-lint`, `triage`, `cra`, `crosswalk`, and `packs` (Semgrep, OPA, Nuclei, Promptfoo), AI-agent readiness checks for public sites (`remmap site`), the AI and MCP threat feed (`remmap threats`), and native SARIF, OCSF, ECS, CEF, and LEEF output. | `pip install remmap` / `uv tool install remmap` |
 
 ```yaml
 - uses: remmapai/remmap@v1
@@ -37,6 +37,7 @@ Earlier standalone scanners and check tools have been consolidated into flagship
 | [remmap-vscode](https://github.com/remmapai/remmap-vscode) | VS Code and Open VSX extension that shows findings from the installed remmap CLI, with module selection, scanner commands, and SARIF, OCSF, ECS, CEF, and LEEF export. |
 | [homebrew-tap](https://github.com/remmapai/homebrew-tap) | Homebrew tap for macOS and Linux: `brew install remmapai/tap/remmap`. |
 | [scoop-bucket](https://github.com/remmapai/scoop-bucket) | Scoop bucket for Windows: `scoop bucket add remmap https://github.com/remmapai/scoop-bucket` then `scoop install remmap/remmap`. |
+| [gemini-remmap](https://github.com/remmapai/gemini-remmap) | Gemini CLI extension for local AI security checks and context optimization: `gemini extensions install https://github.com/remmapai/gemini-remmap`. |
 | [remmap-mcp-oauth-proxy](https://github.com/remmapai/remmap-mcp-oauth-proxy) | Zero-dependency self-hosted OAuth 2.1, PKCE, and RFC 8707 reverse proxy for remote MCP servers, with configuration checks and a live compliance auditor. |
 
 ### SIEM, detection, and policy packs
